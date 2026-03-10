@@ -1,0 +1,62 @@
+:root {
+  --taskbar-h: 52px;
+  --header-h: 34px;
+  --accent: #62d0ff;
+}
+* { box-sizing: border-box; user-select: none; }
+html, body { margin: 0; height: 100%; font-family: Inter, system-ui, Arial, sans-serif; color: #eef5ff; }
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' stroke='%23011f36' stroke-width='1.2' d='M4 2l7 16l2-6l6-2L4 2z'/%3E%3C/svg%3E") 2 2, auto;
+  background: radial-gradient(circle at 20% 20%, #1f3e86, #0a183f 45%, #060b1c);
+  overflow: hidden;
+}
+#desktop { position: fixed; inset: 0 0 var(--taskbar-h) 0; }
+#desktop-icons { display: grid; grid-template-columns: repeat(auto-fill, 92px); gap: 16px 12px; padding: 16px; }
+.desktop-icon {
+  width: 92px; text-align: center; font-size: 12px; cursor: pointer;
+  padding: 6px; border-radius: 8px;
+}
+.desktop-icon:hover { background: #4a6fd244; }
+.desktop-icon img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; box-shadow: 0 8px 20px #0007; }
+.desktop-icon.folder img { object-fit: contain; padding: 8px; background: #f8d76d; }
+#window-layer { position: absolute; inset: 0; pointer-events: none; }
+.window {
+  position: absolute; width: 700px; height: 450px; min-width: 320px; min-height: 200px;
+  background: #0f1e42ed; border: 1px solid #81b5ff66; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 18px 40px #0009; pointer-events: auto;
+}
+.window.active { border-color: var(--accent); }
+.window-header {
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(90deg, #24448a, #11295f); padding: 0 8px 0 10px; cursor: move;
+}
+.window-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-controls button {
+  border: none; width: 30px; height: 24px; border-radius: 6px; color: #fff; background: #ffffff1f; margin-left: 4px;
+}
+.window-controls button:hover { background: #ffffff40; }
+.window-content { height: calc(100% - var(--header-h)); background: #0a1430; }
+.window-content iframe { width: 100%; height: 100%; border: none; background: #000; }
+.folder-grid { display: grid; grid-template-columns: repeat(auto-fill, 110px); gap: 12px; padding: 12px; overflow: auto; height: 100%; align-content: start; }
+.folder-item { text-align: center; font-size: 12px; }
+.folder-item img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
+.badge { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 999px; font-size: 11px; background: #4f73e6; }
+.resize-handle { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; }
+.resize-handle::before { content: ''; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; border-right: 2px solid #fff8; border-bottom: 2px solid #fff8; }
+#taskbar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--taskbar-h);
+  background: #081126f2; border-top: 1px solid #7fb7ff55; display: flex; align-items: center; gap: 8px; padding: 6px;
+}
+#start-btn { width: 100px; height: 38px; border: 1px solid #84cbff66; border-radius: 10px; background: #1a2f67; color: #fff; }
+#taskbar-windows { display: flex; gap: 6px; flex: 1; overflow: auto; }
+.task-btn { min-width: 140px; max-width: 220px; height: 36px; border: 1px solid #86b0ff44; background: #10254f; color: #dcebff; border-radius: 8px; }
+.task-btn.active { border-color: var(--accent); }
+#taskbar-clock { width: 70px; text-align: center; font-size: 12px; }
+#context-menu {
+  position: fixed; min-width: 180px; background: #0f2049; border: 1px solid #89b6ff66; border-radius: 10px; overflow: hidden;
+  z-index: 5000;
+}
+#context-menu button { width: 100%; border: none; background: transparent; color: #e9f4ff; text-align: left; padding: 8px 10px; }
+#context-menu button:hover { background: #4b72c955; }
+.hidden { display: none; }
+.maximized { inset: 0 !important; width: 100% !important; height: calc(100% - var(--taskbar-h)) !important; border-radius: 0; }
