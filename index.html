@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WINUB Game Desktop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="desktop">
+    <div id="desktop-icons"></div>
+    <div id="window-layer"></div>
+  </div>
+
+  <div id="context-menu" class="hidden"></div>
+
+  <footer id="taskbar">
+    <button id="start-btn">WINUB</button>
+    <div id="taskbar-windows"></div>
+    <div id="taskbar-clock"></div>
+  </footer>
+
+  <template id="window-template">
+    <section class="window" role="dialog">
+      <header class="window-header">
+        <span class="window-title"></span>
+        <div class="window-controls">
+          <button class="minimize" title="Minimize">—</button>
+          <button class="maximize" title="Maximize">▢</button>
+          <button class="close" title="Close">✕</button>
+        </div>
+      </header>
+      <main class="window-content"></main>
+      <div class="resize-handle"></div>
+    </section>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
